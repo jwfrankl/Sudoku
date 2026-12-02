@@ -355,6 +355,7 @@ export default function App() {
             <div className="flex flex-col gap-1">
               <label className="text-[10px] font-bold uppercase text-[#5C5C5C] tracking-wider">Difficulty</label>
               <select
+                id="difficulty-select"
                 value={selectedDifficulty}
                 onChange={(e) => {
                   setSelectedDifficulty(e.target.value);
@@ -370,12 +371,14 @@ export default function App() {
           </div>
           <div className="flex flex-col gap-3 mt-4">
             <button 
+              id="start-new-game-button"
               onClick={startNewGame}
               className="py-3 bg-[#191919] text-white rounded-full font-bold hover:bg-[#333333] transition-colors"
             >
               Apply & Start New Game
             </button>
             <button 
+              id="reset-filters-button"
               onClick={() => {
                 setSelectedDifficulty('All');
                 setTimeout(startNewGame, 0);
@@ -427,6 +430,7 @@ export default function App() {
             <span className="text-[12px] font-bold uppercase text-[#5C5C5C] tracking-wider">New Game</span>
             <div className="flex flex-col min-[480px]:flex-row gap-2">
               <select
+                id="difficulty-select"
                 value={selectedDifficulty}
                 onChange={(e) => {
                   setSelectedDifficulty(e.target.value);
@@ -439,6 +443,7 @@ export default function App() {
                 ))}
               </select>
               <button
+                id="start-new-game-button"
                 onClick={startNewGame}
                 className="self-end min-[480px]:self-auto px-3 py-2 bg-[#191919] text-white rounded-lg text-sm font-semibold hover:bg-[#333333] transition-colors"
               >
@@ -448,6 +453,7 @@ export default function App() {
             {showDebug && (
               <div className="flex gap-2">
                 <select
+                  id="debug-puzzle-id-select"
                   value={debugPuzzleId}
                   onChange={(e) => setDebugPuzzleId(e.target.value)}
                   className="flex-1 bg-[#F3F2EF] border-none rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
@@ -457,6 +463,7 @@ export default function App() {
                   ))}
                 </select>
                 <button
+                  id="load-puzzle-button"
                   onClick={() => loadPuzzleById(debugPuzzleId)}
                   className="px-3 py-2 bg-[#191919] text-white rounded-lg text-sm font-semibold hover:bg-[#333333] transition-colors"
                 >
@@ -497,6 +504,7 @@ export default function App() {
                 return (
                   <div
                     key={cellKey}
+                    id={`cell-${r}-${c}`}
                     onClick={() => handleCellClick(r, c)}
                     className={`
                       relative flex items-center justify-center cursor-pointer select-none
@@ -534,6 +542,7 @@ export default function App() {
         {/* Controls */}
         <div className="flex justify-center gap-4 items-center py-2 -mt-2">
           <button 
+            id="hint-button"
             onClick={handleHint}
             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[#5C5C5C] hover:bg-[#F3F2EF] transition-all"
           >
@@ -543,6 +552,7 @@ export default function App() {
             </span>
           </button>
           <button 
+            id="check-button"
             onClick={handleCheck}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all ${checkFeedback === 'success' ? 'bg-green-100 text-green-700' : 'text-[#5C5C5C] hover:bg-[#F3F2EF]'}`}
           >
@@ -552,6 +562,7 @@ export default function App() {
             </span>
           </button>
           <button 
+            id="notes-button"
             onClick={() => setIsNotesMode(!isNotesMode)}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-all ${isNotesMode ? 'bg-[#191919] text-white' : 'text-[#5C5C5C] hover:bg-[#F3F2EF]'}`}
           >
@@ -569,6 +580,7 @@ export default function App() {
             const isDisabled = count >= 6;
             return (
               <button
+                id={`number-button-${num}`}
                 key={num}
                 disabled={isDisabled}
                 onClick={() => updateCell(num)}
@@ -582,6 +594,7 @@ export default function App() {
             );
           })}
           <button
+            id="erase-button"
             onClick={() => updateCell(0)}
             className="h-14 rounded-lg bg-[#F3F2EF] text-[#191919] hover:bg-[#E0E0E0] active:scale-95 flex flex-col items-center justify-center gap-0.5"
           >
@@ -593,6 +606,7 @@ export default function App() {
             const isDisabled = count >= 6;
             return (
               <button
+                id={`number-button-${num}`}
                 key={num}
                 disabled={isDisabled}
                 onClick={() => updateCell(num)}
@@ -606,6 +620,7 @@ export default function App() {
             );
           })}
           <button
+            id="undo-button"
             onClick={handleUndo}
             disabled={history.length === 0}
             className={`
@@ -643,6 +658,7 @@ export default function App() {
               </div>
               <div className="w-full">
                 <button
+                  id="close-win-modal-button"
                   onClick={() => setShowWinModal(false)}
                   className="w-full py-3 bg-[#191919] text-white rounded-full font-bold hover:bg-[#333333] transition-colors"
                 >
