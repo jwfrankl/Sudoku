@@ -9,6 +9,9 @@
 # Run Unit Tests
 `npm test`
 
+# Playwright Tets
+`npx playwright test`
+
 # Build and Deploy
 1. Build:
    Run `npm run build` to build and create the dist folder
