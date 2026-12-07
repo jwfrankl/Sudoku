@@ -1,9 +1,12 @@
+// Selector styles are deliberately mixed (role, id, test id, CSS class) to compare approaches.
 import { test, expect } from '@playwright/test';
 import { isCellSelected, getCellValue, findEmptyCell, getEmptyCellCount } from './helpers/basic_helpers';
 
-test('select difficulty and start new game', async ({ page }) => {
-  await page.goto('/')
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+});
 
+test('select difficulty and start new game', async ({ page }) => {
   // Get initial difficulty and determine a new difficulty
   const initialDifficulty = await page.getByTestId('current-difficulty-value').textContent();
   const newDifficulty = initialDifficulty === 'Easy' ? 'Medium' : 'Easy';
@@ -18,26 +21,28 @@ test('select difficulty and start new game', async ({ page }) => {
 });
 
 test('select and unselect cell', async ({ page }) => {
-  await page.goto('/')
-  expect(await isCellSelected(page, 1, 1), 'Cell should not be initially selected').toBe(false);
-  await page.locator('#cell-1-1').click();
-  expect(await isCellSelected(page, 1, 1), 'Cell should be selected after click').toBe(true);
-  await page.locator('#cell-1-1').click();
-  expect(await isCellSelected(page, 1, 1), 'Cell should not be selected after clicking again').toBe(false);
+  // Find an empty cell (re-clicking a filled cell highlights its number instead of deselecting)
+  const { row, col } = await findEmptyCell(page);
+  const cell = page.locator(`#cell-${row}-${col}`);
+
+  // Verify cell is selected or unselected after clicking
+  await expect.poll(() => isCellSelected(page, row, col), { message: 'Cell should not be initially selected' }).toBe(false);
+  await cell.click();
+  await expect.poll(() => isCellSelected(page, row, col), { message: 'Cell should be selected after click' }).toBe(true);
+  await cell.click();
+  await expect.poll(() => isCellSelected(page, row, col), { message: 'Cell should not be selected after clicking again' }).toBe(false);
 });
 
 test('enter cell value with softkeys', async ({ page }) => {
-  await page.goto('/')
-
   // Find and select an empty cell
   const { row, col } = await findEmptyCell(page);
   await page.locator(`#cell-${row}-${col}`).click();
-  expect(await isCellSelected(page, row, col), 'Cell should be selected after click').toBe(true);
+  await expect.poll(() => isCellSelected(page, row, col), { message: 'Cell should be selected after click' }).toBe(true);
   
   // Enter a value using the softkeys
   await page.getByRole('button', { name: '1' }).click();
 
-  //  Verify cell value is updated
+  // Verify cell value is updated
   await expect
     .poll(() => getCellValue(page, row, col), {
       message: `Cell (${row}, ${col}) should update to "1"`,
@@ -46,12 +51,10 @@ test('enter cell value with softkeys', async ({ page }) => {
 });
 
 test('enter cell value with hardkeys', async ({ page }) => {
-  await page.goto('/')
-
   // Find and select an empty cell
   const { row, col } = await findEmptyCell(page);
   await page.locator(`#cell-${row}-${col}`).click();
-  expect(await isCellSelected(page, row, col), 'Cell should be selected after click').toBe(true);
+  await expect.poll(() => isCellSelected(page, row, col), { message: 'Cell should be selected after click' }).toBe(true);
   
   // Enter a value using the hardkeys
   await page.keyboard.type('2');
@@ -65,8 +68,6 @@ test('enter cell value with hardkeys', async ({ page }) => {
 });
 
 test('complete a game flow using hints', async ({ page }) => {
-  await page.goto('/')
-
   // Verify puzzle solved popup is not displayed initially
   const winModal = page.getByTestId('win-modal-popup');
   await expect(winModal, 'Puzzle solved popup should not be visible initially').toBeHidden();

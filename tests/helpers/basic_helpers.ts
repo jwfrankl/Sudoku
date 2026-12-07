@@ -1,4 +1,4 @@
-import { Page, Locator} from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 
 const SELECTED_BG_CLASS = 'bg-[#E8F3FF]';
 
@@ -49,11 +49,11 @@ export async function findEmptyCell(page: Page): Promise<{ row: number; col: num
 /**
  * Scans the board row by row determines the number of empty cells and returns the count.
  */
-export async function getEmptyCellCount(page: Page, gridSize: number = 6): Promise<number> {
+export async function getEmptyCellCount(page: Page): Promise<number> {
   let emptyCount = 0;
 
-  for (let row = 0; row < gridSize; row++) {
-    for (let col = 0; col < gridSize; col++) {
+  for (let row = 0; row < 6; row++) {
+    for (let col = 0; col < 6; col++) {
       const value = await getCellValue(page, row, col);
       if (value === '') {
         emptyCount++;
@@ -65,17 +65,17 @@ export async function getEmptyCellCount(page: Page, gridSize: number = 6): Promi
 }
 
 /**
- * Returns an array of active hint numbers (e.g., ["1", "3"]), or [] if none exist.
+ * Returns an array of active note numbers (e.g., ["1", "3"]), or [] if none exist.
  */
-export async function getCellHints(page: Page, row: number, col: number): Promise<string[]> {
-  const hintSlots = page.locator(`#cell-${row}-${col} .grid-cols-3 > div`);
+export async function getCellNotes(page: Page, row: number, col: number): Promise<string[]> {
+  const noteSlots = page.locator(`#cell-${row}-${col} .grid-cols-3 > div`);
 
-  // If the cell has a solved value, the hint grid isn't rendered
-  if ((await hintSlots.count()) === 0) {
+  // If the cell has a solved value, the note grid isn't rendered
+  if ((await noteSlots.count()) === 0) {
     return [];
   }
 
-  // Grabs all 6 hints
-  const allTexts = await hintSlots.allInnerTexts();
+  // Grabs all 6 notes
+  const allTexts = await noteSlots.allInnerTexts();
   return allTexts.map((text) => text.trim()).filter((text) => text !== '');
 }
