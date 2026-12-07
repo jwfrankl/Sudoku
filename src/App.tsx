@@ -415,12 +415,14 @@ export default function App() {
           {/* Current Game */}
           <div className="flex flex-col gap-1">
             <span className="text-[12px] font-bold uppercase text-[#5C5C5C] tracking-wider">Current Game</span>
-            <div className="text-sm font-mono text-[#5C5C5C] font-medium">
-              Time: {formatTime(seconds)}
+            <div className="text-sm font-mono text-[#5C5C5C] font-medium" id="timer">
+              Time: <span data-testid="timer-value">{formatTime(seconds)}</span>
             </div>
             {currentPuzzleInfo && (
-              <span className="text-[10px] font-bold uppercase text-[#5C5C5C]">
-                Difficulty: <span className="bg-[#F3F2EF] px-1.5 py-0.5 rounded">{currentPuzzleInfo.difficulty}</span>
+              <span className="text-[10px] font-bold uppercase text-[#5C5C5C]" data-testid="current-difficulty">
+                Difficulty: <span className="bg-[#F3F2EF] px-1.5 py-0.5 rounded" data-testid="current-difficulty-value">
+                  {currentPuzzleInfo.difficulty}
+                </span>
               </span>
             )}
           </div>
@@ -431,6 +433,7 @@ export default function App() {
             <div className="flex flex-col min-[480px]:flex-row gap-2">
               <select
                 id="difficulty-select"
+                data-testid="difficulty-select"
                 value={selectedDifficulty}
                 onChange={(e) => {
                   setSelectedDifficulty(e.target.value);
@@ -620,7 +623,8 @@ export default function App() {
             );
           })}
           <button
-            id="undo-button"
+            id="undo"
+            data-testid="undo-button"
             onClick={handleUndo}
             disabled={history.length === 0}
             className={`
@@ -638,7 +642,8 @@ export default function App() {
       {/* Win Modal */}
       <AnimatePresence>
         {showWinModal && (
-          <motion.div 
+          <motion.div
+            data-testid="win-modal-popup"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -653,12 +658,13 @@ export default function App() {
                 <CheckCircle2 size={40} />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-[#191919]">Puzzle Solved!</h2>
+                <h2 data-testid="win-modal-title" className="text-2xl font-bold text-[#191919]">Puzzle Solved!</h2>
                 <p className="text-[#5C5C5C] mt-2">Great job! You've completed the Sudoku puzzle in {formatTime(seconds)}.</p>
               </div>
               <div className="w-full">
                 <button
                   id="close-win-modal-button"
+                  data-testid="close-win-modal-button"
                   onClick={() => setShowWinModal(false)}
                   className="w-full py-3 bg-[#191919] text-white rounded-full font-bold hover:bg-[#333333] transition-colors"
                 >
